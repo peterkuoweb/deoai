@@ -6,30 +6,39 @@ Deo is a Transformer-based Language Model trained from scratch to demonstrate th
 
 - `deo_ai/data/`: Contains the training data (`input.txt`).
 - `deo_ai/src/`: Source code.
+  - `app.py`: Flask Web Application.
   - `model.py`: The Transformer architecture (DeoGPT).
   - `tokenizer.py`: Character-level tokenizer.
   - `train.py`: Training loop.
   - `generate.py`: Inference script.
-- `deo_model.pth`: The trained model weights.
+  - `templates/`: HTML templates for the web interface.
 
 ## How to Run
 
 ### Prerequisites
 ```bash
-pip install torch numpy
+pip install torch numpy flask
 ```
 
 ### 1. Train the Model
-If you want to retrain Deo from scratch:
+You must train the model first to generate the weights (`deo_model.pth`):
 ```bash
 PYTHONPATH=. python3 deo_ai/src/train.py
 ```
 
-### 2. Chat with Deo
-To see Deo generate text:
+### 2. Run the Web Interface
+Start the Flask web server to chat with Deo in a browser:
+```bash
+PYTHONPATH=. python3 deo_ai/src/app.py
+```
+Open your browser and navigate to `http://127.0.0.1:5000`.
+
+### 3. CLI Chat
+Alternatively, to see Deo generate text in the terminal:
 ```bash
 PYTHONPATH=. python3 deo_ai/src/generate.py
 ```
+
 ## Architecture
 Deo uses a Multi-Head Self-Attention mechanism (GPT style) to predict the next character in a sequence.
 - **Embeddings**: Token and Positional embeddings.
